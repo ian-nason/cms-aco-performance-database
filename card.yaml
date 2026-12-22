@@ -1,0 +1,87 @@
+repo: Nason/cms-aco-performance-database
+file: cms-aco-performance.duckdb
+pretty_name: CMS Medicare Shared Savings Program ACO Performance, Organizations, Participants & County Assignment (2013-2026)
+license: other
+license_name: us-government-works
+license_link: https://www.usa.gov/government-works
+tags: [cms, medicare, mssp, aco, accountable-care-organization, shared-savings, quality-measures, healthcare, public-data, duckdb]
+size_category: 1M<n<10M
+alias: db
+intro: |
+  All published vintages of the four public CMS Medicare Shared Savings
+  Program (MSSP) catalog families, each vintage its own exact-copy table:
+
+  * `results_2013` ... `results_2025` + `results_2019_07` - **Performance Year
+    Financial and Quality Results** (14 PUFs; one row per ACO per performance
+    year). [Official source](https://data.cms.gov/medicare-shared-savings-program/performance-year-financial-and-quality-results),
+    [methodology](https://data.cms.gov/resources/performance-year-financial-and-quality-results-methodology).
+  * `organizations_2014` ... `organizations_2026` + `organizations_2019_07` -
+    **Accountable Care Organizations** rosters (14 vintages).
+  * `participants_2014` ... `participants_2026` + `participants_2019_07` -
+    **ACO Participants** rosters (14 vintages). A participant is a TIN-level
+    legal entity, not an individual clinician; a TIN is not an NPI.
+  * `county_assigned_2016` ... `county_assigned_2024` + `county_assigned_2019_07` -
+    **Number of ACO Assigned Beneficiaries by County** (10 vintages; person-years
+    and headcounts per ACO x state x county).
+
+  Every source column is an exact VARCHAR copy under its source name (blanks
+  '' and '-' suppression/not-applicable markers preserved; nothing cast,
+  rounded or rescaled), plus row provenance `source_vintage` and
+  `source_dataset_id`. The `sources` table pins all 52 official files
+  (URL, SHA-256, bytes, Last-Modified, retrieval instant, per-vintage data
+  dictionary link, performance-period note). Four views (`results`,
+  `organizations`, `participants`, `county_assigned`) UNION the vintages BY
+  NAME with normalized column names and a `source_table` column - names only,
+  values untouched. Gzipped source CSVs are under `sources/`.
+
+  **Noncomparable periods are kept visible, never merged**: PY2013-2015
+  include first performance periods that begin at 2012 ACO start dates;
+  PY2019 is split between a January-start file (166 of its 475 rows are the
+  six-month January-June 2019 period, `Participation_Six_Months = '1'`) and
+  the July-December 2019 six-month file `results_2019_07` - never sum the two
+  2019 files. Quality-score regimes, measure sets and some scales change by
+  year (`Sav_rate` is percent in PY2024 but a fraction in PY2025; quality
+  measure definitions are versioned per-vintage in `sources.dictionary_file_url`).
+
+  **PY2025 ACO PC Flex**: 24 of 472 ACOs participate (`PC_FLEX_ACO = '1'`;
+  non-participants are `'-'`, not `0`). For them `EarnSaveLoss` EXCLUDES the
+  PC Flex settlement adjustment; the final amount paid/owed (before ASSP
+  recoupment) is `EarnSaveLoss_FLEX`. Prospective Primary Care Payments are
+  in the `PPCP_*` aggregate fields, never inside `EarnSaveLoss`.
+
+  `N_AB` is an assigned-beneficiary headcount; `N_AB_Year_PY` is person-years.
+  `GenSaveLoss` (generated savings/losses) is not `EarnSaveLoss` (earned
+  payments/owed losses after sharing rate, quality, sequestration and limits).
+quick_start_sql: |
+  -- PY2025 earned shared savings, PC Flex shown separately (never merged)
+  SELECT ACO_ID, ACO_Name, Current_Track, PC_FLEX_ACO,
+         CAST(GenSaveLoss AS BIGINT)  AS generated,
+         CAST(EarnSaveLoss AS BIGINT) AS earned_excl_pc_flex_adj,
+         NULLIF(EarnSaveLoss_FLEX,'-') AS final_with_pc_flex_adj
+  FROM db.results_2025
+  ORDER BY CAST(EarnSaveLoss AS BIGINT) DESC LIMIT 10;
+footer: |
+  ## Coverage and joins
+
+  Coverage is every record of the four families in the official
+  data.cms.gov catalog at the 2026-12-22 retrieval (PY2024 is the July 2026
+  revised edition; PY2025 is the November 2026 suppressed PUF; organizations/
+  participants reach the PY2026 rosters; county assignment ends at the 2024
+  file, the latest CMS has published). Each vintage is a point-in-time
+  publication: join `results_YYYY` to `organizations_YYYY` /
+  `participants_YYYY` / `county_assigned_YYYY` of the SAME year on `ACO_ID`
+  (verified unique per results/organizations/county vintage from 2016 on).
+  Pre-2016 rosters and pre-2018 results carry no `ACO_ID`
+  (results 2013-2017 use `ACO_Num`); 2014-2015 roster names are not unique.
+  Never backfill an earlier year from a later roster, and never infer provider
+  participation or allocate dollars from county presence - `county_assigned`
+  holds assigned-beneficiary person-years only. ACO REACH is a different
+  program and is not in this dataset.
+
+  Dollar fields are US dollars as published; `Per_Capita_Exp_*` are per
+  person-year. CMS suppresses small cells; suppression markers are preserved
+  verbatim. These are program results and rosters, not claims; participant
+  rows are legal entities (TINs), not clinicians.
+
+  Reproducible build, pinned sources and receipts:
+  https://github.com/ian-nason/cms-aco-performance-database
