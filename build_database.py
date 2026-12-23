@@ -59,16 +59,24 @@ DEFAULT_DOWNLOADS = Path("/home/inason/datapond-scratch/run-20261222-fable/cms-a
 
 PROVENANCE_COLS = ("source_vintage", "source_dataset_id")
 
-# grain declarations (verified empirically against every vintage before freezing;
-# organizations 2014/2015 have no ACO_ID and duplicate legal names, participants
-# ACO x LBN repeats, so those tables carry no grain gate)
-GRAINS = {
-    "results": lambda hdr: ["ACO_ID"] if "ACO_ID" in hdr else ["ACO_Num"],
-    "organizations": lambda hdr: ["aco_id"] if "aco_id" in hdr else None,
-    "county_beneficiaries": lambda hdr: (
-        ["ACO_ID", "State_ID", "County_ID"] if "ACO_ID" in hdr
-        else ["ACO ID", "State ID", "County ID"]),
+# grain declarations by normalized name (verified empirically against every
+# vintage before freezing; organizations 2014/2015 have no ACO_ID and duplicate
+# legal names, participants ACO x LBN repeats, so those carry no grain gate).
+# Header spellings vary by vintage ('ACO ID' / 'aco_id' / 'ACO_ID'); the gate
+# resolves the actual verbatim column via normalize().
+GRAIN_KEYS = {
+    "results": (["aco_id"], ["aco_num"]),
+    "organizations": (["aco_id"],),
+    "county_beneficiaries": (["aco_id", "state_id", "county_id"],),
 }
+
+
+def resolve_grain(role: str, header: list[str]) -> list[str] | None:
+    for cand in GRAIN_KEYS.get(role, ()):  # first candidate fully present wins
+        by_norm = {normalize(c): c for c in header}
+        if all(k in by_norm for k in cand):
+            return [by_norm[k] for k in cand]
+    return None
 
 JOIN_HINTS = {
     "ACO_ID": "MSSP ACO identifier; joins results/organizations/participants/county tables of aligned vintages (absent before 2016 rosters / 2018 results)",
@@ -227,10 +235,7 @@ def ingest_file(con, item: dict, downloads: Path, log) -> dict:
         raise SystemExit(f"{table}: {nullable} NULL source cells")
 
     # gate 4: grain uniqueness where declared
-    grain_cols = None
-    g = GRAINS.get(item["role"])
-    if g:
-        grain_cols = g(header)
+    grain_cols = resolve_grain(item["role"], header)
     if grain_cols:
         k = ", ".join(quote(c) for c in grain_cols)
         dup = con.execute(f"SELECT count(*) FROM (SELECT {k} FROM {quote(table)} "
