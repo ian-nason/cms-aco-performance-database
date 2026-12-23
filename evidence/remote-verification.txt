@@ -1,0 +1,20 @@
+Anonymous post-publish verification (2026-12-23 UTC)
+
+1. Raw card at release revision 5bb9f84e5bb4cfc55d7642964bf3c87bbaad91d2:
+   front matter contains `viewer: false` (checked on the live raw README).
+2. Anonymous (tokenless) download of
+   https://huggingface.co/datasets/Nason/cms-aco-performance-database/resolve/5bb9f84e5bb4cfc55d7642964bf3c87bbaad91d2/cms-aco-performance.duckdb
+   -> HTTP 200, 69,742,592 bytes, sha256
+   487e57685bd4d9b8bd9042199ae261e88fcfc7d76d58457309a1f21dde809f66
+   (identical to the build receipt).
+3. Released Python stack (uv, datapond==0.1.8, duckdb 2.0.1) on those bytes:
+   53 base tables (underscore excluded, sources included), 4 views,
+   family views total 1,428,979 rows, card quick-start runs. PASS.
+4. Released R stack (datapond-r conda env, duckdb 1.5.5) on those bytes:
+   53 base tables, 1,428,979 family-view rows, sources 52. PASS.
+5. examples/aco/analysis.py as shipped (no --db): anonymous httpfs ATTACH at
+   the pinned revision + fresh read of the live PY2025 PUF CSV — 12/12 checks
+   PASS, exact Decimal reconciliation included.
+6. Sources commit ca94ef81a9234c1197dc4e85c4ee472fa9e8a451: 53 objects
+   (52 sources/*.csv.gz + plan.json) verified by exact identity at the final
+   revision (see evidence/sources-verification.json).

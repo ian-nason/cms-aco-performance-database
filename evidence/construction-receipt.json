@@ -1,0 +1,6 @@
+{
+ "git_commit": "bc9b968d5cca01b5497b73b763533e487562a6bb",
+ "command": "python build_database.py",
+ "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+ "built_at": "2026-12-23T02:00:17Z"
+}

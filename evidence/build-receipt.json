@@ -1,0 +1,889 @@
+{
+ "plan_frozen_utc": "2026-12-22T23:32:22Z",
+ "db": "cms-aco-performance.duckdb",
+ "db_bytes": 69742592,
+ "db_sha256": "487e57685bd4d9b8bd9042199ae261e88fcfc7d76d58457309a1f21dde809f66",
+ "tables": [
+  {
+   "table": "county_assigned_2016",
+   "rows": 98208,
+   "sha256": "6d745c0f28949f53b4eda8793cf050a15afc8a947402901f9e94a9c3ee2feb19",
+   "bytes": 4421455,
+   "grain": [
+    "ACO ID",
+    "State ID",
+    "County ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:43Z"
+  },
+  {
+   "table": "county_assigned_2017",
+   "rows": 109900,
+   "sha256": "d3c6edf2b8b80e4244fad4bc36e8e9e518055d97a0147aba79de7d3a61e6abb3",
+   "bytes": 5563732,
+   "grain": [
+    "ACO ID",
+    "State ID",
+    "County ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:43Z"
+  },
+  {
+   "table": "county_assigned_2018",
+   "rows": 131165,
+   "sha256": "aba3135ef3cd8f7aec46f0354d246ad30821bf53efb9b0d738c957612ce7597f",
+   "bytes": 6503795,
+   "grain": [
+    "ACO ID",
+    "State ID",
+    "County ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:44Z"
+  },
+  {
+   "table": "county_assigned_2019",
+   "rows": 122627,
+   "sha256": "32fbbf901a8329ae660e0a9f5d8c3b50759741e9e21f2e0654c88b138d7f1994",
+   "bytes": 6091842,
+   "grain": [
+    "aco_id",
+    "state_id",
+    "county_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:45Z"
+  },
+  {
+   "table": "county_assigned_2019_07",
+   "rows": 56444,
+   "sha256": "a1fca40ab41949f4e133f1dfa58218c44857bb7697eb0e677a0c9b9d2710343a",
+   "bytes": 2796184,
+   "grain": [
+    "aco_id",
+    "state_id",
+    "county_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:46Z"
+  },
+  {
+   "table": "county_assigned_2020",
+   "rows": 135418,
+   "sha256": "9cb43093241654ad18bcf1179dcd9092dec6c3149793f1c67740c5d3ed86e6a9",
+   "bytes": 6728528,
+   "grain": [
+    "ACO_ID",
+    "State_ID",
+    "County_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:47Z"
+  },
+  {
+   "table": "county_assigned_2021",
+   "rows": 130186,
+   "sha256": "eac2bc1f1420fe4372f4610da8db75d1e0bfd05f9eb1dc2cb29c2545921f27e0",
+   "bytes": 6397391,
+   "grain": [
+    "ACO_ID",
+    "State_ID",
+    "County_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:48Z"
+  },
+  {
+   "table": "county_assigned_2022",
+   "rows": 136150,
+   "sha256": "f9c497588a8961208bc169e05e5f5a77f2a49252289f22cf8d55e6fc47cbf185",
+   "bytes": 6764277,
+   "grain": [
+    "ACO_ID",
+    "State_ID",
+    "County_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:49Z"
+  },
+  {
+   "table": "county_assigned_2023",
+   "rows": 129750,
+   "sha256": "018d5901503240ed5c32ba48a8c418e369ba9465c191d66a67223302a171595b",
+   "bytes": 6495900,
+   "grain": [
+    "ACO_ID",
+    "State_ID",
+    "County_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:50Z"
+  },
+  {
+   "table": "county_assigned_2024",
+   "rows": 135203,
+   "sha256": "d26867cd552a9140d816ff7cd4e8e31c2bf0a2c54d465dd6f9f0901a791e50ad",
+   "bytes": 6725362,
+   "grain": [
+    "ACO_ID",
+    "State_ID",
+    "County_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:51Z"
+  },
+  {
+   "table": "organizations_2014",
+   "rows": 338,
+   "sha256": "c87818753f12093f69a655836a615fa163b7f6878bccf0a26a7c23f30238568a",
+   "bytes": 77624,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2015",
+   "rows": 397,
+   "sha256": "1696a0715eaebb8d781598a7d99afdc795fad06955bd302392eedbdf6174ba7a",
+   "bytes": 106160,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2016",
+   "rows": 433,
+   "sha256": "60a163aeb91d60183393a614e33c246e63ec9b41ec216d42ffdca92921c2e006",
+   "bytes": 142204,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2017",
+   "rows": 480,
+   "sha256": "d4191931aab9b30e01a256217bf0b5cdb83ec685bb366fc507eaca1c9b02e72f",
+   "bytes": 160999,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2018",
+   "rows": 561,
+   "sha256": "5663f8b38ab283b9f8f83856d118b6c86879b329fdce5d5f16b0c114eedb9695",
+   "bytes": 195676,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2019",
+   "rows": 487,
+   "sha256": "c20afe7ff4ab05469da591f825cab3e8dddeec08a453d8da5e2be32f4ab0f4ca",
+   "bytes": 176210,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2019_07",
+   "rows": 518,
+   "sha256": "219b96928a80c1afa637505d4c4c4c5b4b1c741ff5b439cac4196894fc9bf067",
+   "bytes": 181709,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2020",
+   "rows": 517,
+   "sha256": "0b8a0f44216137184feaa4c055415cac49d882a4ed25c40350150e5efe864667",
+   "bytes": 181567,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2021",
+   "rows": 477,
+   "sha256": "3d4d072d61f233086e0195a2c402ba6d3722bc40201d668fdd3004796a8d8633",
+   "bytes": 168886,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2022",
+   "rows": 483,
+   "sha256": "770e0f203f9c195b19c823cb67e2979c3907eb1d567e9621d3d1e642c16ffcc9",
+   "bytes": 169183,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2023",
+   "rows": 456,
+   "sha256": "6c9ba2f974f17cc2a6fd57191d70e64796146720eb822bc3659a47c8940b8150",
+   "bytes": 161355,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2024",
+   "rows": 480,
+   "sha256": "ebb4535c666364a18f3b3ef54bed0d7ed7c6ec180d51474bf101d7f119afeedf",
+   "bytes": 174174,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2025",
+   "rows": 476,
+   "sha256": "aba5ed8bcf026cfe4d7bac67d9f59289135f15f6a1bcbbec58c6596dd1c6fec5",
+   "bytes": 174030,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "organizations_2026",
+   "rows": 511,
+   "sha256": "e8639a0f4f4bcfa5ea2744b04b9336efe806229ba0c0c7cd2fcc121fdff9b7c4",
+   "bytes": 190392,
+   "grain": [
+    "aco_id"
+   ],
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "participants_2014",
+   "rows": 13865,
+   "sha256": "ce375adfce3e60e7a7e606c96d284be5c6e7cd2202225b610a03f8d9c5c738cd",
+   "bytes": 3641368,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "participants_2015",
+   "rows": 15392,
+   "sha256": "8be035a58032008cbf460169a393d30ffa69f5a9df6f9ee0fbc3bcf125de8bb4",
+   "bytes": 4109489,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:52Z"
+  },
+  {
+   "table": "participants_2016",
+   "rows": 14817,
+   "sha256": "8756d5014eb487598f3527b415247541dcd74dea8677883c3b04c1015021298f",
+   "bytes": 5250833,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:53Z"
+  },
+  {
+   "table": "participants_2017",
+   "rows": 18281,
+   "sha256": "87ee51510fc448c4e3bb5d3e0f2066f38e3879e37c38b0eb7da8316094bd53a7",
+   "bytes": 6052652,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:53Z"
+  },
+  {
+   "table": "participants_2018",
+   "rows": 20808,
+   "sha256": "009e724bc025b405367f19c8d353a87f1bf93749ee42e75dc6901576b40b69e9",
+   "bytes": 7243732,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:53Z"
+  },
+  {
+   "table": "participants_2019",
+   "rows": 18399,
+   "sha256": "37ea6a685ec77b661d6e42afce0e0531c681a5230c24c86c60add3ff7aadf1be",
+   "bytes": 6429536,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:54Z"
+  },
+  {
+   "table": "participants_2019_07",
+   "rows": 18305,
+   "sha256": "9fa8c56712d854b96e3532712dd4ee2320b1b995d7c67812f38edc41d0a95db3",
+   "bytes": 6662788,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:54Z"
+  },
+  {
+   "table": "participants_2020",
+   "rows": 17448,
+   "sha256": "f1eabed409e6071842496561e463b3bdb2f3f2b011274d2455c2c02ea66c4701",
+   "bytes": 6346843,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:54Z"
+  },
+  {
+   "table": "participants_2021",
+   "rows": 16352,
+   "sha256": "ecc3a51b6396a30c40c96fa318628f7c375b57329495a3fa69d50836127e27ef",
+   "bytes": 5991857,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:54Z"
+  },
+  {
+   "table": "participants_2022",
+   "rows": 16046,
+   "sha256": "3e0f9d26bea0afbcbb390ed73dc7e46237bde18290d8944e33f2dcf2e0a231a0",
+   "bytes": 5826571,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:55Z"
+  },
+  {
+   "table": "participants_2023",
+   "rows": 15551,
+   "sha256": "077572d0129436e9153ca1cceeaee0af60ec435c0b456d8fe332de1bcc178639",
+   "bytes": 5674791,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:55Z"
+  },
+  {
+   "table": "participants_2024",
+   "rows": 15540,
+   "sha256": "d74c3110042508b4e927043855d33c5d208688edd3634b266a093fca9b2919db",
+   "bytes": 5832684,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:55Z"
+  },
+  {
+   "table": "participants_2025",
+   "rows": 15192,
+   "sha256": "b067c8a7460665927162b7b9bc2ce6484dc0d44c19972f850d453c2a009419d5",
+   "bytes": 5706358,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "participants_2026",
+   "rows": 15370,
+   "sha256": "64890239d5b369b45a842d9175c508c70be7e023c6a9ed6a2e5b17b93dd17314",
+   "bytes": 5908105,
+   "grain": null,
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2013",
+   "rows": 220,
+   "sha256": "4271a720f9dc73799982b49a36db71842ec1ea233403c49a03ad8e5648f4b980",
+   "bytes": 103682,
+   "grain": [
+    "ACO_Num"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2014",
+   "rows": 333,
+   "sha256": "b25055952af3dd82a83fd8404b0755b30d7503472ae8a8e191b7f7343024df37",
+   "bytes": 206638,
+   "grain": [
+    "ACO_Num"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2015",
+   "rows": 392,
+   "sha256": "df5e99dfddf75cb671f4592a5b60cc0a5dfed00a86c9ccd5c08a091380a559bd",
+   "bytes": 232103,
+   "grain": [
+    "ACO_Num"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2016",
+   "rows": 432,
+   "sha256": "fc00dec1ec8f3b7a5391e2f0e618b4f9cf02565e1101ee52b852ba53897aa0d9",
+   "bytes": 364522,
+   "grain": [
+    "ACO_Num"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2017",
+   "rows": 472,
+   "sha256": "17512ec9b0b8e6f52eadef712d34889c865f613a7cbc882ba5ecbea75c3e8ca8",
+   "bytes": 397254,
+   "grain": [
+    "ACO_Num"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2018",
+   "rows": 548,
+   "sha256": "1fa3b7d245ccf86251c8886bb48e429e55523009699fd3f7a5930b588010d2b2",
+   "bytes": 471086,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2019",
+   "rows": 475,
+   "sha256": "9a1c450dc7aee0196ab49ceddc2abfed1361b7cfceb64b13b3386cb416cfc103",
+   "bytes": 392694,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2019_07",
+   "rows": 205,
+   "sha256": "5fc0bb4db2a7b78fe1e182a8cb2a0c2fbbb4b93ca6d21a3f75c66f22a791f818",
+   "bytes": 193199,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:56Z"
+  },
+  {
+   "table": "results_2020",
+   "rows": 513,
+   "sha256": "5278af279bdf3414832771cbc55414ab2c95a338fbd90278ff7681be80118f1f",
+   "bytes": 382676,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:57Z"
+  },
+  {
+   "table": "results_2021",
+   "rows": 475,
+   "sha256": "7544ae6d722dc3543401fdaa94f1810a6631eb88a744d066d7ec330aed7eab33",
+   "bytes": 469381,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:57Z"
+  },
+  {
+   "table": "results_2022",
+   "rows": 482,
+   "sha256": "cf50f95f3c57e6bc3a23bfcc7be5857394ec28ac63ad1f3f9d684a2ec7534bc8",
+   "bytes": 397030,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:57Z"
+  },
+  {
+   "table": "results_2023",
+   "rows": 453,
+   "sha256": "fa75ded41dbbea3e2d2aaebc33b3a2e74e84ca07d5f3961d46ae7e67e5330a87",
+   "bytes": 381089,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:57Z"
+  },
+  {
+   "table": "results_2024",
+   "rows": 476,
+   "sha256": "b32873e80634f122bc6ce8ef9614c0a87f44852e27ebb6b0217284c4a8a19c62",
+   "bytes": 437855,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:57Z"
+  },
+  {
+   "table": "results_2025",
+   "rows": 472,
+   "sha256": "dd313fbece2ebc7859545d67f51da95fc45a76a2b06c88b18aebb09c057a492d",
+   "bytes": 446651,
+   "grain": [
+    "ACO_ID"
+   ],
+   "checked_utc": "2026-12-23T01:59:57Z"
+  }
+ ],
+ "gzip_sources": [
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2016_01_01.csv",
+   "gz": "county_assigned_2016.csv.gz",
+   "gz_bytes": 831564,
+   "gz_sha256": "a665ca2f320abc4352edcf528a362e6248a8fdf3c285094b19328497c2f4cbf4",
+   "member_sha256": "6d745c0f28949f53b4eda8793cf050a15afc8a947402901f9e94a9c3ee2feb19"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2017_01_01.csv",
+   "gz": "county_assigned_2017.csv.gz",
+   "gz_bytes": 1024175,
+   "gz_sha256": "6745f3b6b5c3ba9c451d2349a7be2e0cb6969ff8327bb0a23185c68ed5ebe637",
+   "member_sha256": "d3c6edf2b8b80e4244fad4bc36e8e9e518055d97a0147aba79de7d3a61e6abb3"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2018_01_01.csv",
+   "gz": "county_assigned_2018.csv.gz",
+   "gz_bytes": 1201216,
+   "gz_sha256": "82b93d44ae030405df1ab6c5d289b69f777139b98cc9fb0fc8decd13296d6b8c",
+   "member_sha256": "aba3135ef3cd8f7aec46f0354d246ad30821bf53efb9b0d738c957612ce7597f"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2019_01_01.csv",
+   "gz": "county_assigned_2019.csv.gz",
+   "gz_bytes": 1131225,
+   "gz_sha256": "de6ff7d4b7d591d452473d4d82755781577151d30f74fcc3af8e1ae8be14fa52",
+   "member_sha256": "32fbbf901a8329ae660e0a9f5d8c3b50759741e9e21f2e0654c88b138d7f1994"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2019_07_01.csv",
+   "gz": "county_assigned_2019_07.csv.gz",
+   "gz_bytes": 519455,
+   "gz_sha256": "0b8ee5ebd40183c288b98b826921cc9ac59a219af73c62d7274c308d3d26f382",
+   "member_sha256": "a1fca40ab41949f4e133f1dfa58218c44857bb7697eb0e677a0c9b9d2710343a"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2020_01_01.csv",
+   "gz": "county_assigned_2020.csv.gz",
+   "gz_bytes": 1254237,
+   "gz_sha256": "cbebbf8a9c8bcee8ede2cdb77f7be774bb9766ada8edaa804f09a4e1bdd7a83c",
+   "member_sha256": "9cb43093241654ad18bcf1179dcd9092dec6c3149793f1c67740c5d3ed86e6a9"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2021_01_01.csv",
+   "gz": "county_assigned_2021.csv.gz",
+   "gz_bytes": 1211264,
+   "gz_sha256": "5d27344887d038a08a2d2d560e6b25725cc4ae8f2342e2c07e9acf20d04f54cc",
+   "member_sha256": "eac2bc1f1420fe4372f4610da8db75d1e0bfd05f9eb1dc2cb29c2545921f27e0"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2022_01_01.csv",
+   "gz": "county_assigned_2022.csv.gz",
+   "gz_bytes": 1260701,
+   "gz_sha256": "90734342d6a507d950d715433a2507967773b264f124872b867402a1e22fe7d2",
+   "member_sha256": "f9c497588a8961208bc169e05e5f5a77f2a49252289f22cf8d55e6fc47cbf185"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2023_01_01.csv",
+   "gz": "county_assigned_2023.csv.gz",
+   "gz_bytes": 1209911,
+   "gz_sha256": "ee3daeea664bc24af56e0d73ec5dc5652e7b8d97cb0773df5f1bb71ad6b3f9c6",
+   "member_sha256": "018d5901503240ed5c32ba48a8c418e369ba9465c191d66a67223302a171595b"
+  },
+  {
+   "member": "Number_Of_ACO_Assigned_Beneficiaries_by_County_PUF_2024_01_01.csv",
+   "gz": "county_assigned_2024.csv.gz",
+   "gz_bytes": 1264282,
+   "gz_sha256": "b7ceb353970d7d8d8ee81db700f3d1602f25db502925ccbaf2959e706283dbda",
+   "member_sha256": "d26867cd552a9140d816ff7cd4e8e31c2bf0a2c54d465dd6f9f0901a791e50ad"
+  },
+  {
+   "member": "SSP_ACOs_2014_12_31.csv",
+   "gz": "organizations_2014.csv.gz",
+   "gz_bytes": 27057,
+   "gz_sha256": "782e9e49583b6e89fffa778383c4c477433cdad1dded5308efd6f64c753a624b",
+   "member_sha256": "c87818753f12093f69a655836a615fa163b7f6878bccf0a26a7c23f30238568a"
+  },
+  {
+   "member": "SSP_ACOs_2015_12_31.csv",
+   "gz": "organizations_2015.csv.gz",
+   "gz_bytes": 39935,
+   "gz_sha256": "2099999fb739ad944aae174e15bb991a5f257c7eab32310c85be3d284b1c1d01",
+   "member_sha256": "1696a0715eaebb8d781598a7d99afdc795fad06955bd302392eedbdf6174ba7a"
+  },
+  {
+   "member": "SSP_ACOs_2016_12_31.csv",
+   "gz": "organizations_2016.csv.gz",
+   "gz_bytes": 48249,
+   "gz_sha256": "3ea336eb7ecacda240818f2e02d00a984b944f0c192672b7be935e0c25b9966c",
+   "member_sha256": "60a163aeb91d60183393a614e33c246e63ec9b41ec216d42ffdca92921c2e006"
+  },
+  {
+   "member": "SSP_ACOs_2017_01_01.csv",
+   "gz": "organizations_2017.csv.gz",
+   "gz_bytes": 55064,
+   "gz_sha256": "6859419f41b969fd6d3adf04f9ff9f65520dbb88d500d21bc91ffaefebab1842",
+   "member_sha256": "d4191931aab9b30e01a256217bf0b5cdb83ec685bb366fc507eaca1c9b02e72f"
+  },
+  {
+   "member": "SSP_ACOs_2018_01_01.csv",
+   "gz": "organizations_2018.csv.gz",
+   "gz_bytes": 63237,
+   "gz_sha256": "fad5892eb797223925cce4138294c8ebf33ce517e397d4f4a34d28aead92376c",
+   "member_sha256": "5663f8b38ab283b9f8f83856d118b6c86879b329fdce5d5f16b0c114eedb9695"
+  },
+  {
+   "member": "SSP_ACOs_2019_01_01.csv",
+   "gz": "organizations_2019.csv.gz",
+   "gz_bytes": 62967,
+   "gz_sha256": "428fa9d425a31eb5d22a6942b62e73e0ec25f2bc95700376120b0194a5fdb1e7",
+   "member_sha256": "c20afe7ff4ab05469da591f825cab3e8dddeec08a453d8da5e2be32f4ab0f4ca"
+  },
+  {
+   "member": "SSP_ACOs_2019_07_31.csv",
+   "gz": "organizations_2019_07.csv.gz",
+   "gz_bytes": 65229,
+   "gz_sha256": "9e4953175046a0afd740ba53709b66b48d061a1a4ebf636d679b76652a2fe299",
+   "member_sha256": "219b96928a80c1afa637505d4c4c4c5b4b1c741ff5b439cac4196894fc9bf067"
+  },
+  {
+   "member": "SSP_ACOs_2020_01_07.csv",
+   "gz": "organizations_2020.csv.gz",
+   "gz_bytes": 64932,
+   "gz_sha256": "d87f2b523655e1d26f4fa83b8c6484411dd4152bf6d8667b60b2baed508a5e03",
+   "member_sha256": "0b8a0f44216137184feaa4c055415cac49d882a4ed25c40350150e5efe864667"
+  },
+  {
+   "member": "SSP_ACOs_2021_01_01.csv",
+   "gz": "organizations_2021.csv.gz",
+   "gz_bytes": 58128,
+   "gz_sha256": "a2368e400c2662d57bc1e428bdba5e1794d356a1c5a597a2734bc496c45c235b",
+   "member_sha256": "3d4d072d61f233086e0195a2c402ba6d3722bc40201d668fdd3004796a8d8633"
+  },
+  {
+   "member": "SSP_ACOs_2022_01_01.csv",
+   "gz": "organizations_2022.csv.gz",
+   "gz_bytes": 58027,
+   "gz_sha256": "7cafdaa95d9d3097c7dca20d2eb34a368dd64b363eb12d39b974cee5462a9d88",
+   "member_sha256": "770e0f203f9c195b19c823cb67e2979c3907eb1d567e9621d3d1e642c16ffcc9"
+  },
+  {
+   "member": "SSP_ACOs_2023_01_01.csv",
+   "gz": "organizations_2023.csv.gz",
+   "gz_bytes": 55586,
+   "gz_sha256": "0598e8b8e7c879778defca71e85aca460e2161fc3e93189ca076adca1369d80b",
+   "member_sha256": "6c9ba2f974f17cc2a6fd57191d70e64796146720eb822bc3659a47c8940b8150"
+  },
+  {
+   "member": "PY2024_Medicare_Shared_Savings_Program_Organizations.csv",
+   "gz": "organizations_2024.csv.gz",
+   "gz_bytes": 57293,
+   "gz_sha256": "55d491ccde6bd2e0cf3e0d2e5b1a573f49ba45e311bccc0c327a3540063c2c12",
+   "member_sha256": "ebb4535c666364a18f3b3ef54bed0d7ed7c6ec180d51474bf101d7f119afeedf"
+  },
+  {
+   "member": "py2025_medicare_shared_savings_program_organizations.csv",
+   "gz": "organizations_2025.csv.gz",
+   "gz_bytes": 55967,
+   "gz_sha256": "2058c2ebf090218dbe5fb0c5ceb0e7d8d699d584820fb3dcace8ad4ec4be7b59",
+   "member_sha256": "aba5ed8bcf026cfe4d7bac67d9f59289135f15f6a1bcbbec58c6596dd1c6fec5"
+  },
+  {
+   "member": "PY2026_Medicare_Shared_Savings_Program_Organizations.csv",
+   "gz": "organizations_2026.csv.gz",
+   "gz_bytes": 57837,
+   "gz_sha256": "fdd55b72647e3dfa73d4396a03fd72c38d69152070ac2a26d62ffe6ef957c16b",
+   "member_sha256": "e8639a0f4f4bcfa5ea2744b04b9336efe806229ba0c0c7cd2fcc121fdff9b7c4"
+  },
+  {
+   "member": "SSP_ACO_Participants_2014_01_01.csv",
+   "gz": "participants_2014.csv.gz",
+   "gz_bytes": 241644,
+   "gz_sha256": "b521b4e897f62d278a1b4d11d022fa61ccdd8a6bc26f8791ef7f7dad43bf347a",
+   "member_sha256": "ce375adfce3e60e7a7e606c96d284be5c6e7cd2202225b610a03f8d9c5c738cd"
+  },
+  {
+   "member": "SSP_ACO_Participants_2015_01_01.csv",
+   "gz": "participants_2015.csv.gz",
+   "gz_bytes": 278040,
+   "gz_sha256": "e86951c7964af066772c0b39ad26a21df211af09ffde06cb786ecf4da3ac7016",
+   "member_sha256": "8be035a58032008cbf460169a393d30ffa69f5a9df6f9ee0fbc3bcf125de8bb4"
+  },
+  {
+   "member": "SSP_ACO_Participants_2016_01_01.csv",
+   "gz": "participants_2016.csv.gz",
+   "gz_bytes": 1274873,
+   "gz_sha256": "aa2e669ac2b588fe741020c3e4a5434376329b055a32d601b1e43fabc8108445",
+   "member_sha256": "8756d5014eb487598f3527b415247541dcd74dea8677883c3b04c1015021298f"
+  },
+  {
+   "member": "SSP_ACO_Participants_2017_01_01.csv",
+   "gz": "participants_2017.csv.gz",
+   "gz_bytes": 361209,
+   "gz_sha256": "7895c5ce2c8094bd9cde478e342f136c19a493ffbeff3b082c421c26746ce122",
+   "member_sha256": "87ee51510fc448c4e3bb5d3e0f2066f38e3879e37c38b0eb7da8316094bd53a7"
+  },
+  {
+   "member": "SSP_ACO_Participants_2018_01_01.csv",
+   "gz": "participants_2018.csv.gz",
+   "gz_bytes": 402283,
+   "gz_sha256": "b908a2be4954fd81d38f98067ceadab360686c4ad330a4b83ee50b27959c79af",
+   "member_sha256": "009e724bc025b405367f19c8d353a87f1bf93749ee42e75dc6901576b40b69e9"
+  },
+  {
+   "member": "SSP_ACO_Participants_2019_01_01.csv",
+   "gz": "participants_2019.csv.gz",
+   "gz_bytes": 363522,
+   "gz_sha256": "d13fed51093a2b56de547d5f2fc36173e8b4ccad345214a3dfdb022e234a6242",
+   "member_sha256": "37ea6a685ec77b661d6e42afce0e0531c681a5230c24c86c60add3ff7aadf1be"
+  },
+  {
+   "member": "SSP_ACO_Participants_2019_07_01.csv",
+   "gz": "participants_2019_07.csv.gz",
+   "gz_bytes": 374468,
+   "gz_sha256": "8ec2d466207af5998ad187fdc07afbb4c20467b9634640c2cecc3926248bffd1",
+   "member_sha256": "9fa8c56712d854b96e3532712dd4ee2320b1b995d7c67812f38edc41d0a95db3"
+  },
+  {
+   "member": "SSP_ACO_Participants_2020_01_01.csv",
+   "gz": "participants_2020.csv.gz",
+   "gz_bytes": 373060,
+   "gz_sha256": "ca5880cf68460236a0253a5f6ff76063bd2b48b90c7b45fe4975e783e96825ab",
+   "member_sha256": "f1eabed409e6071842496561e463b3bdb2f3f2b011274d2455c2c02ea66c4701"
+  },
+  {
+   "member": "SSP_ACO_Participants_2021_01_01.csv",
+   "gz": "participants_2021.csv.gz",
+   "gz_bytes": 337775,
+   "gz_sha256": "14cd6da112e8aa1f0d0aeab79fe818cf892f0bfc5c3910ca4af5a02dd354b504",
+   "member_sha256": "ecc3a51b6396a30c40c96fa318628f7c375b57329495a3fa69d50836127e27ef"
+  },
+  {
+   "member": "SSP_ACO_Participants_2022_01_01.csv",
+   "gz": "participants_2022.csv.gz",
+   "gz_bytes": 329970,
+   "gz_sha256": "a5d94458738954e33552ba916766bddd18354fc98e3c003befc364541587176d",
+   "member_sha256": "3e0f9d26bea0afbcbb390ed73dc7e46237bde18290d8944e33f2dcf2e0a231a0"
+  },
+  {
+   "member": "SSP_ACO_Participants_2023_01_01.csv",
+   "gz": "participants_2023.csv.gz",
+   "gz_bytes": 318725,
+   "gz_sha256": "a04a957408e51f95db6d9bc1ef95637c6003ba1f979181f4d5b9afab8607c821",
+   "member_sha256": "077572d0129436e9153ca1cceeaee0af60ec435c0b456d8fe332de1bcc178639"
+  },
+  {
+   "member": "PY2024_Medicare_Shared_Savings_Program_Participants.csv",
+   "gz": "participants_2024.csv.gz",
+   "gz_bytes": 321680,
+   "gz_sha256": "6a20432a3ba02e719d0436c401d8196d035b5bd7a2e86c2f995d90e3c6819701",
+   "member_sha256": "d74c3110042508b4e927043855d33c5d208688edd3634b266a093fca9b2919db"
+  },
+  {
+   "member": "py2025_medicare_shared_savings_program_participants.csv",
+   "gz": "participants_2025.csv.gz",
+   "gz_bytes": 309915,
+   "gz_sha256": "3d6ab3052cae574c3e962629c957be93d36bfafe36fa2326710f5c836b8767e9",
+   "member_sha256": "b067c8a7460665927162b7b9bc2ce6484dc0d44c19972f850d453c2a009419d5"
+  },
+  {
+   "member": "PY2026_Medicare_Shared_Savings_Program_Participants.csv",
+   "gz": "participants_2026.csv.gz",
+   "gz_bytes": 313920,
+   "gz_sha256": "be0e89f9e548d1c2cabf03bb6fc5d2f49a79c3e8d84f6a213887809d76048116",
+   "member_sha256": "64890239d5b369b45a842d9175c508c70be7e023c6a9ed6a2e5b17b93dd17314"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2013_suppress.csv",
+   "gz": "results_2013.csv.gz",
+   "gz_bytes": 44405,
+   "gz_sha256": "9a8fda63d14eddb107c4237d46a4ad823a0b50c227bca008f99921e32f5963f4",
+   "member_sha256": "4271a720f9dc73799982b49a36db71842ec1ea233403c49a03ad8e5648f4b980"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2014_suppress.csv",
+   "gz": "results_2014.csv.gz",
+   "gz_bytes": 91010,
+   "gz_sha256": "72e6281f0ed1f060875986d390a5976e25ac597f136aa72568aecf8511a0c6cd",
+   "member_sha256": "b25055952af3dd82a83fd8404b0755b30d7503472ae8a8e191b7f7343024df37"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2015_suppress.csv",
+   "gz": "results_2015.csv.gz",
+   "gz_bytes": 100978,
+   "gz_sha256": "aeaa344b05c76f854bf1d9e3d0e8be271e93c33b554ce1bd6b4f6988f736882a",
+   "member_sha256": "df5e99dfddf75cb671f4592a5b60cc0a5dfed00a86c9ccd5c08a091380a559bd"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2016_suppress.csv",
+   "gz": "results_2016.csv.gz",
+   "gz_bytes": 155930,
+   "gz_sha256": "21e2682c77fde0cd1c9c461ae76cdc272624a10ca2a2be87b7d4bfbd1d5df26e",
+   "member_sha256": "fc00dec1ec8f3b7a5391e2f0e618b4f9cf02565e1101ee52b852ba53897aa0d9"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2017_suppress.csv",
+   "gz": "results_2017.csv.gz",
+   "gz_bytes": 167284,
+   "gz_sha256": "be4e101f64905beb7981cec4bc44766eaae16b7da16739e4ca36aec51bcc9214",
+   "member_sha256": "17512ec9b0b8e6f52eadef712d34889c865f613a7cbc882ba5ecbea75c3e8ca8"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2018_suppress.csv",
+   "gz": "results_2018.csv.gz",
+   "gz_bytes": 195581,
+   "gz_sha256": "7300c686986a1350f84faf94c62a1a78b8d6b0e3afc7ad23892c226c94fd56c2",
+   "member_sha256": "1fa3b7d245ccf86251c8886bb48e429e55523009699fd3f7a5930b588010d2b2"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2019_suppress.csv",
+   "gz": "results_2019.csv.gz",
+   "gz_bytes": 155995,
+   "gz_sha256": "449e2cb89915025bf039136e0979a592ffff312df06f2ad19bf2a16490abcc4e",
+   "member_sha256": "9a1c450dc7aee0196ab49ceddc2abfed1361b7cfceb64b13b3386cb416cfc103"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2019A_suppress.csv",
+   "gz": "results_2019_07.csv.gz",
+   "gz_bytes": 73743,
+   "gz_sha256": "3a06c6b1200195432ce3582a3d79d4c783d473d5e2334d008e60d91c6f474db7",
+   "member_sha256": "5fc0bb4db2a7b78fe1e182a8cb2a0c2fbbb4b93ca6d21a3f75c66f22a791f818"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2020_suppress.csv",
+   "gz": "results_2020.csv.gz",
+   "gz_bytes": 150790,
+   "gz_sha256": "236ba68e46bd03860a9755069b568ae1d355f903c1a7f5fe4608e9348b3bb9b4",
+   "member_sha256": "5278af279bdf3414832771cbc55414ab2c95a338fbd90278ff7681be80118f1f"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_2021_suppress.csv",
+   "gz": "results_2021.csv.gz",
+   "gz_bytes": 174901,
+   "gz_sha256": "0f7aadcb4fb7a8fe8527c42571145f2c11029be5dea70920ce33871c8f336acf",
+   "member_sha256": "7544ae6d722dc3543401fdaa94f1810a6631eb88a744d066d7ec330aed7eab33"
+  },
+  {
+   "member": "Performance_Year_Financial_and_Quality_Results_PUF_2022_01_01.csv",
+   "gz": "results_2022.csv.gz",
+   "gz_bytes": 164297,
+   "gz_sha256": "84007860c6c4803a9e44235c05e5c466cc31dd33eaef16b55f7105c80626b622",
+   "member_sha256": "cf50f95f3c57e6bc3a23bfcc7be5857394ec28ac63ad1f3f9d684a2ec7534bc8"
+  },
+  {
+   "member": "PY%202023%20ACO%20Results%20PUF.csv",
+   "gz": "results_2023.csv.gz",
+   "gz_bytes": 157316,
+   "gz_sha256": "ce084219620c85cdde4e38a879d0648f46bffbfd61aafd8b8c64fecd225a1298",
+   "member_sha256": "fa75ded41dbbea3e2d2aaebc33b3a2e74e84ca07d5f3961d46ae7e67e5330a87"
+  },
+  {
+   "member": "PY_Financial_and_Quality_Results_2024_revised%202026_07_17.csv",
+   "gz": "results_2024.csv.gz",
+   "gz_bytes": 173924,
+   "gz_sha256": "75cc01c7a4d27dd486b803e2d7b7a8b67142111692893646d60ea7427fbf4583",
+   "member_sha256": "b32873e80634f122bc6ce8ef9614c0a87f44852e27ebb6b0217284c4a8a19c62"
+  },
+  {
+   "member": "PY_2025_PUF_suppressed_20261119.csv",
+   "gz": "results_2025.csv.gz",
+   "gz_bytes": 172454,
+   "gz_sha256": "155e3d722e025535033a52099f319182be351e5f064f58b81f71c6cb06b03ad7",
+   "member_sha256": "dd313fbece2ebc7859545d67f51da95fc45a76a2b06c88b18aebb09c057a492d"
+  }
+ ],
+ "build": {
+  "git_commit": "bc9b968d5cca01b5497b73b763533e487562a6bb",
+  "command": "python build_database.py",
+  "environment": "python 3.12.3, duckdb 1.5.1, Linux x86_64",
+  "built_at": "2026-12-23T02:00:17Z"
+ },
+ "duckdb": "1.5.1"
+}
