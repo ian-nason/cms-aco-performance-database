@@ -90,7 +90,7 @@
    "last_modified": "Thu, 14 Sep 2023 13:39:52 GMT",
    "retrieved_utc": "2026-12-22T23:31:13Z",
    "rows": 136150,
-   "dictionary": "https://data.cms.gov/resources/number-of-accountable-care-organization-assigned-beneficiaries-by-county-data-dictionary-2022"
+   "dictionary": "https://data.cms.gov/sites/default/files/2023-09/Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary-508.pdf"
   },
   "county_assigned_2023": {
    "title": "Number of Accountable Care Organization Assigned Beneficiaries by County : 2023-01-01",
@@ -101,7 +101,7 @@
    "last_modified": "Fri, 08 Nov 2024 15:32:28 GMT",
    "retrieved_utc": "2026-12-22T23:31:15Z",
    "rows": 129750,
-   "dictionary": "https://data.cms.gov/resources/number-of-accountable-care-organization-assigned-beneficiaries-by-county-data-dictionary-2023"
+   "dictionary": "https://data.cms.gov/sites/default/files/2025-11/a87a68fc-9c3f-4075-b349-7139270f4dce/Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary_2024.pdf"
   },
   "county_assigned_2024": {
    "title": "Number of Accountable Care Organization Assigned Beneficiaries by County : 2024-12-01",
@@ -112,7 +112,7 @@
    "last_modified": "Wed, 05 Nov 2025 12:31:20 GMT",
    "retrieved_utc": "2026-12-22T23:31:17Z",
    "rows": 135203,
-   "dictionary": "https://data.cms.gov/resources/number-of-accountable-care-organization-assigned-beneficiaries-by-county-data-dictionary-2023"
+   "dictionary": "https://data.cms.gov/sites/default/files/2025-11/a87a68fc-9c3f-4075-b349-7139270f4dce/Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary_2024.pdf"
   },
   "organizations_2014": {
    "title": "Accountable Care Organizations : 2014-12-31",

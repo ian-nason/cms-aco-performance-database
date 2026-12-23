@@ -25,9 +25,10 @@ Faithful-copy rules (same contract as the other CMS datapond builds):
   (documented mapping) and never values.
 
 Per-file gates: scratch bytes match the frozen sha256/bytes; loaded row count
-== frozen plan; an independent DuckDB CSV scan equals the loaded table
-cell-for-cell (EXCEPT ALL both directions); grain uniqueness where the plan
-declares one; zero NULLs in source columns.
+== frozen plan in BOTH readers; the loaded table's row multiset equals an
+independent python-csv scan of the same file cell-for-cell (order-free
+SHA-256 multiset digest); grain uniqueness where the plan declares one; zero
+NULLs in source columns.
 
 Usage:
   python build_database.py --workdir WORK [--downloads DIR] [--skip-gzip]
@@ -63,6 +64,7 @@ PROVENANCE_COLS = ("source_vintage", "source_dataset_id")
 # ACO x LBN repeats, so those tables carry no grain gate)
 GRAINS = {
     "results": lambda hdr: ["ACO_ID"] if "ACO_ID" in hdr else ["ACO_Num"],
+    "organizations": lambda hdr: ["aco_id"] if "aco_id" in hdr else None,
     "county_beneficiaries": lambda hdr: (
         ["ACO_ID", "State_ID", "County_ID"] if "ACO_ID" in hdr
         else ["ACO ID", "State ID", "County ID"]),
@@ -141,6 +143,16 @@ def load_plan() -> dict:
     return plan
 
 
+def _multiset_digest(rows) -> str:
+    """Order-independent digest of a row multiset (cells joined by 0x1f)."""
+    ser = sorted("\x1f".join(r) for r in rows)
+    h = hashlib.sha256()
+    for line in ser:
+        h.update(line.encode("utf-8"))
+        h.update(b"\x1e")
+    return h.hexdigest()
+
+
 def ingest_file(con, item: dict, downloads: Path, log) -> dict:
     table = item["table"]
     path = downloads / item["dataset_uuid"] / item["file"]
@@ -151,53 +163,61 @@ def ingest_file(con, item: dict, downloads: Path, log) -> dict:
         raise SystemExit(f"{table}: source identity mismatch bytes={size} sha256={digest}")
 
     header = item["header"]
-    cols = ", ".join(f"{quote(c)} VARCHAR" for c in header)
-    con.execute(f"DROP TABLE IF EXISTS {quote(table)}")
-    con.execute(f"CREATE TABLE {quote(table)} ({cols}, source_vintage VARCHAR, source_dataset_id VARCHAR)")
+    ncol = len(header)
 
-    prov = (item["vintage"], item["dataset_uuid"])
-    n = 0
-    batch = []
-    placeholders = "(" + ",".join(["?"] * (len(header) + 2)) + ")"
-    ins = f"INSERT INTO {quote(table)} VALUES {placeholders}"
+    # independent reader #1: python csv — header gate + row multiset digest
+    py_rows = 0
     with open(path, newline="", encoding=item["encoding"]) as fh:
         rd = csv.reader(fh)
         file_header = next(rd)
         if file_header != header:
             raise SystemExit(f"{table}: header drift vs frozen plan")
+        py_cells = []
         for row in rd:
-            if len(row) != len(header):
-                raise SystemExit(f"{table}: ragged row at {n + 1}")
-            batch.append(row + list(prov))
-            n += 1
-            if len(batch) >= 20000:
-                con.executemany(ins, batch)
-                batch = []
-    if batch:
-        con.executemany(ins, batch)
+            if len(row) != ncol:
+                raise SystemExit(f"{table}: ragged row at {py_rows + 1}")
+            py_cells.append(row)
+            py_rows += 1
+    py_digest = _multiset_digest(py_cells)
+    del py_cells
 
-    # gate 1: row count vs frozen plan
-    got = con.execute(f"SELECT count(*) FROM {quote(table)}").fetchone()[0]
-    if got != item["rows"] or n != item["rows"]:
-        raise SystemExit(f"{table}: rows {got} != plan {item['rows']}")
-
-    # gate 2: independent DuckDB CSV scan, cell-for-cell (EXCEPT ALL both ways)
+    # primary load: DuckDB CSV reader, positional (header names never parsed by
+    # DuckDB — the quoted verbatim plan names are applied in the SELECT)
     scan_path = path
     tmp = None
-    if item["encoding"] != "utf-8":  # latin-1 and BOM'd files: plain-utf-8 temp copy
+    if item["encoding"] != "utf-8":  # latin-1 / BOM'd files: plain-utf-8 temp copy
         tmp = path.parent / (item["file"] + ".utf8.tmp")
         tmp.write_text(path.read_text(encoding=item["encoding"]), encoding="utf-8")
         scan_path = tmp
-    collist = ", ".join(quote(c) for c in header)
-    scan = (f"read_csv({str(scan_path)!r}, header=true, all_varchar=true, "
-            f"delim=',', quote='\"', escape='\"', force_not_null=[{', '.join(repr(c) for c in header)}])")
-    for a, b, label in ((f"SELECT {collist} FROM {quote(table)}", f"SELECT {collist} FROM {scan}", "loaded-minus-scan"),
-                        (f"SELECT {collist} FROM {scan}", f"SELECT {collist} FROM {quote(table)}", "scan-minus-loaded")):
-        diff = con.execute(f"SELECT count(*) FROM (({a}) EXCEPT ALL ({b}))").fetchone()[0]
-        if diff:
-            raise SystemExit(f"{table}: cross-scan mismatch {label}={diff}")
+    names = [f"c{i}" for i in range(ncol)]
+    scan = (f"read_csv({str(scan_path)!r}, header=false, skip=1, all_varchar=true, "
+            f"delim=',', quote='\"', escape='\"', "
+            f"names=[{', '.join(repr(c) for c in names)}], "
+            f"force_not_null=[{', '.join(repr(c) for c in names)}])")
+    sel = ", ".join(f"{n} AS {quote(c)}" for n, c in zip(names, header))
+    con.execute(f"DROP TABLE IF EXISTS {quote(table)}")
+    con.execute(
+        f"CREATE TABLE {quote(table)} AS SELECT {sel}, "
+        f"{item['vintage']!r} AS source_vintage, {item['dataset_uuid']!r} AS source_dataset_id "
+        f"FROM {scan}")
     if tmp:
         tmp.unlink()
+
+    # gate 1: row count vs frozen plan (both readers)
+    got = con.execute(f"SELECT count(*) FROM {quote(table)}").fetchone()[0]
+    if got != item["rows"] or py_rows != item["rows"]:
+        raise SystemExit(f"{table}: rows duckdb={got} python={py_rows} != plan {item['rows']}")
+
+    # gate 2: cross-reader cell equality — the loaded table's row multiset must
+    # equal the independent python-csv scan's multiset exactly
+    collist = ", ".join(quote(c) for c in header)
+    db_rows = con.execute(f"SELECT {collist} FROM {quote(table)}").fetchall()
+    if any(any(c is None for c in r) for r in db_rows):
+        raise SystemExit(f"{table}: NULL cell from DuckDB CSV load")
+    db_digest = _multiset_digest(db_rows)
+    del db_rows
+    if db_digest != py_digest:
+        raise SystemExit(f"{table}: cross-reader multiset mismatch {db_digest} != {py_digest}")
 
     # gate 3: zero NULLs in source columns
     nullable = con.execute(
@@ -211,6 +231,7 @@ def ingest_file(con, item: dict, downloads: Path, log) -> dict:
     g = GRAINS.get(item["role"])
     if g:
         grain_cols = g(header)
+    if grain_cols:
         k = ", ".join(quote(c) for c in grain_cols)
         dup = con.execute(f"SELECT count(*) FROM (SELECT {k} FROM {quote(table)} "
                           f"GROUP BY {k} HAVING count(*) > 1)").fetchone()[0]
@@ -222,8 +243,8 @@ def ingest_file(con, item: dict, downloads: Path, log) -> dict:
     if len(set(norms)) != len(norms):
         raise SystemExit(f"{table}: normalized column collision")
 
-    log(f"  {table}: {n:,} rows OK (grain={grain_cols})")
-    return {"table": table, "rows": n, "sha256": digest, "bytes": size,
+    log(f"  {table}: {got:,} rows OK (grain={grain_cols})")
+    return {"table": table, "rows": got, "sha256": digest, "bytes": size,
             "grain": grain_cols, "checked_utc": utcnow()}
 
 

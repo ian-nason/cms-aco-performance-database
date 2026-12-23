@@ -344,7 +344,13 @@
    ],
    "dictionary_title": "Number of Accountable Care Organization Assigned Beneficiaries by County Data Dictionary 2022",
    "dictionary_page": "https://data.cms.gov/resources/number-of-accountable-care-organization-assigned-beneficiaries-by-county-data-dictionary-2022",
-   "dictionary_files": [],
+   "dictionary_files": [
+    {
+     "filename": "Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary-508.pdf",
+     "bytes": 313846,
+     "url": "https://data.cms.gov/sites/default/files/2023-09/Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary-508.pdf"
+    }
+   ],
    "period_note": ""
   },
   {
@@ -382,7 +388,13 @@
    ],
    "dictionary_title": "Number of Accountable Care Organization Assigned Beneficiaries by County Data Dictionary 2023",
    "dictionary_page": "https://data.cms.gov/resources/number-of-accountable-care-organization-assigned-beneficiaries-by-county-data-dictionary-2023",
-   "dictionary_files": [],
+   "dictionary_files": [
+    {
+     "filename": "Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary_2024.pdf",
+     "bytes": 181346,
+     "url": "https://data.cms.gov/sites/default/files/2025-11/a87a68fc-9c3f-4075-b349-7139270f4dce/Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary_2024.pdf"
+    }
+   ],
    "period_note": ""
   },
   {
@@ -420,7 +432,13 @@
    ],
    "dictionary_title": "Number of Accountable Care Organization Assigned Beneficiaries by County : 2024-12-01 data dictionary",
    "dictionary_page": "https://data.cms.gov/resources/number-of-accountable-care-organization-assigned-beneficiaries-by-county-data-dictionary-2023",
-   "dictionary_files": [],
+   "dictionary_files": [
+    {
+     "filename": "Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary_2024.pdf",
+     "bytes": 181346,
+     "url": "https://data.cms.gov/sites/default/files/2025-11/a87a68fc-9c3f-4075-b349-7139270f4dce/Number_of_ACO_Assigned_Beneficiaries_by_County_PUF_Data_Dictionary_2024.pdf"
+    }
+   ],
    "period_note": ""
   },
   {
